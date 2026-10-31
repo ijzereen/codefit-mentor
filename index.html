@@ -435,9 +435,9 @@ function nav(opts){
 }
 function modeNotice(){
   const m = CAP.mode;
-  if(m==="owner") return h("div",{class:"notice"}, h("b",null,"운영자 계정으로 열려 있어요. "), "이 컴퓨터에서 여러 멘토가 차례로 작성해도 제출할 때마다 따로 저장돼요. 오른쪽 위 ‘받은 응답’에서 모아 볼 수 있어요.");
+  if(m==="owner") return h("div",{class:"notice"}, h("b",null,"운영자 계정으로 열려 있어요. "), "오른쪽 위 ‘받은 응답’에서 모아 볼 수 있어요.");
   if(m==="mentor") return h("div",{class:"notice"}, h("b",null,"제출하면 저희에게 바로 전달돼요. "), "나중에 다시 열어 고칠 수도 있어요.");
-  if(m==="sheet") return h("div",{class:"notice"}, h("b",null,"제출하면 저희에게 바로 전달돼요. "), "같은 컴퓨터에서 여러 명이 차례로 써도 제출할 때마다 따로 저장돼요.");
+  if(m==="sheet") return h("div",{class:"notice"}, h("b",null,"제출하면 저희에게 바로 전달돼요. "), "제출한 뒤에도 다시 열어 고칠 수 있어요.");
   if(m==="copy") return h("div",{class:"notice warn"}, h("b",null,"이 화면에서는 응답이 자동으로 저장되지 않아요. "), "마지막 단계에서 응답을 복사해 저희에게 보내 주세요.");
   return h("div",{class:"notice"}, "저장 방식을 확인하고 있어요.");
 }
@@ -778,7 +778,7 @@ function renderDone(){
   const actions = h("div",{class:"nav"},
     h("button",{type:"button",class:"btn btn-ghost",onclick:()=>go(LAST)},"응답 고치기"),
     h("span",{class:"spacer"}),
-    (CAP.owner || CAP.mode==="sheet") ? h("button",{type:"button",class:"btn btn-primary",onclick:()=>{ S=freshState(); clearDraft(); go(1); }},"다음 멘토 시작하기") : null);
+    null);
   stage.append(h("div",{class:"card"}, face,
     h("div",{class:"q"},
       h("div",{class:"label"},"보내 주신 내용"),
