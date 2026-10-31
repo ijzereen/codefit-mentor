@@ -240,7 +240,8 @@ footer .wrap{padding-block:28px;font-size:var(--t-xs);color:var(--ink-3);display
 <script>
 (function(){
 "use strict";
-const SHEET_URL = "";
+const SHEET_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdu7SGQubBzMr4HFsw47xTt5LvH-CBRGuLK3oMB4uKU9RIr4g/formResponse"; /* 구글 폼 응답 주소 (자체 배포용) */
+const FORM_FIELDS = {name:"entry.1597278417", id:"entry.431203411", text:"entry.851467405", raw:"entry.1207559297"};
 
 /* ---------------- content ---------------- */
 const STEPS = [
@@ -747,9 +748,12 @@ async function submitSheet(status){
   if(!S._docKey) S._docKey = "m-" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
   const d = payload(); d.id = S._docKey; d.submittedAt = S._firstAt || d.updatedAt; S._firstAt = d.submittedAt; d.styleText = styleText(d);
   const send = async ()=>{
-    const res = await fetch(SHEET_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(d)});
-    const j = await res.json();
-    if(!j || !j.ok) throw new Error((j && j.error) || "save_failed");
+    const body = new URLSearchParams();
+    body.append(FORM_FIELDS.name, d.name);
+    body.append(FORM_FIELDS.id, d.id);
+    body.append(FORM_FIELDS.text, asText(d));
+    body.append(FORM_FIELDS.raw, JSON.stringify(d));
+    await fetch(SHEET_URL, {method:"POST", mode:"no-cors", body});
   };
   try{
     try{ await send(); }
