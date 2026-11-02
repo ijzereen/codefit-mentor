@@ -317,7 +317,7 @@ const STYLE = [
   {id:"talk",    a:"내가 이야기를 이끌어요",        b:"아이가 더 많이 말하게 해요",  ta:"이야기를 이끄는", tb:"아이 말을 끌어내는"}
 ];
 const KIDS = ["말수가 적은 아이","질문이 많은 아이","승부욕이 강한 아이","금방 지루해하는 아이","완벽하게 하고 싶은 아이","상상력이 넘치는 아이","코딩이 처음인 아이","이미 꽤 잘하는 아이"];
-const GRADES = ["초3~4","초5~6","중1~2","중3 이상"];
+const GRADES = ["초1~2","초3~4","초5~6","중1~2","중3 이상"];
 const NOW_Q = [
   {id:"spend", label:"요즘 가장 많이 시간을 쓰는 것", ph:"예) 주말 풋살, 자기 전 웹툰 정주행, 보드게임 모임"},
   {id:"talk",  label:"아이와 30분 동안 신나게 이야기할 수 있는 주제", ph:"예) 해외축구 이적 소식, 요즘 보는 드라마"},
@@ -855,7 +855,7 @@ function renderOwner(){
         h("div",{class:"q"}, h("h2",{class:"section-title"},"잘 안다고 한 관심사"), bars(knowT,8)),
         h("div",{class:"q"}, h("h2",{class:"section-title"},"좋아하는 관심사 전체"), bars(anyT,8)),
         h("div",{class:"q"}, h("h2",{class:"section-title"},"만들고 싶은 작품 종류"), bars(genreT,6)),
-        h("div",{class:"q"}, h("h2",{class:"section-title"},"자신 있는 학년"), bars(gradeT,4))
+        h("div",{class:"q"}, h("h2",{class:"section-title"},"자신 있는 학년"), bars(gradeT,5))
       )
     ),
     h("div",{class:"nav"}, h("h2",{class:"section-title"},"멘토별 응답"), h("span",{class:"spacer"}), cbtn),
